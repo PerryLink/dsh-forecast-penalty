@@ -7,13 +7,13 @@
 
 # dsh-forecast-penalty
 
-当前版本 `0.2.13`。
+当前版本 `0.2.14`。
 
 **核对预测准确率考核台账的齐备与考核费用算术——拿到一份「哪一行、哪一栏、差什么」的清单，定性结论留给审核人。**
 
 面向 DeepSeek Harness 的数据型核查插件：读取一份预测准确率考核台账（表头加每个考核期一行），按随包的版本化规则包（FP-001..FP-007）逐条核对，只列材料内部能逐条指认的差异，不判合规、不认定责任。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

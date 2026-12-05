@@ -11,7 +11,9 @@
 
 Plugin verificador de solo datos para DeepSeek Harness: lee un registro de evaluación de la precisión de la predicción (cabecera del sujeto más una fila por periodo de evaluación), aplica el paquete de reglas versionado que trae (FP-001..FP-007) y enumera solo las diferencias que puede señalar dentro del material: nunca un dictamen de cumplimiento, nunca una atribución de responsabilidad.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness.
+
+Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
