@@ -6,6 +6,8 @@
 
 # dsh-forecast-penalty
 
+Versión actual `0.2.20`.
+
 **Compruebe la completitud de un registro de evaluación de la precisión de la predicción y la aritmética del cargo de evaluación — obtiene una lista de qué fila, qué columna y qué corregir; el dictamen queda en manos del revisor.**
 
 Plugin verificador de solo datos para DeepSeek Harness: lee un registro de evaluación de la precisión de la predicción (cabecera del sujeto más una fila por periodo de evaluación), aplica el paquete de reglas versionado que trae (FP-001..FP-007) y enumera solo las diferencias que puede señalar dentro del material: nunca un dictamen de cumplimiento, nunca una atribución de responsabilidad.
