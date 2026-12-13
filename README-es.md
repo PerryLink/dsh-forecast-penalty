@@ -290,6 +290,14 @@ La herramienta funciona en modo `native` y `ptc`; para trabajo por lotes (un tri
 - **`check` informa `manifest-peers` como fallo.** El verificador estático compara con un rango de peers codificado que es anterior a la línea 0.2. El runtime aplica la compatibilidad de peers al instalar, así que el rango declarado es el correcto; es un problema conocido de `dsh-plugin-dev`.
 - **Los horarios parecen desplazados.** Toda la aritmética es de hora local sobre las cadenas de entrada, sin conversión de zona horaria.
 
+## Lo que no hace
+
+- **No emite un dictamen de cumplimiento, legal ni de auditoría.** El informe solo enumera las discrepancias que puede señalar línea por línea dentro del material, con su fundamento. No decide si el método de evaluación es aplicable ni si la precisión alcanza el umbral, ni si la tarifa debe cobrarse o condonarse. La conclusión no la da el plugin: queda para quien revisa.
+- **No accede a la red, no invoca modelos ni sube materiales.** Toda la comprobación se ejecuta localmente con el paquete de reglas incluido y no lee nada más allá de la entrada que le indiques.
+- **No modifica el material original.** La entrada se trata como de solo lectura: no escribe de vuelta, no renombra, no borra y no altera ninguna columna de tu tabla original.
+- **Solo cubre las cláusulas declaradas y los criterios configurados.** Lo que el paquete de reglas no declara queda fuera; si falta la configuración o los campos, o la regla está desactivada, el punto va a `skipped` con el motivo indicado en lugar de darse por bueno.
+- **Solo acepta libros en JSON o YAML.** No interpreta hojas de Excel, PDF ni imágenes escaneadas y no hace OCR: convierte antes ese material a JSON o YAML.
+
 ## Compatibilidad
 
 | Superficie | Estado |

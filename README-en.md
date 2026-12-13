@@ -7,7 +7,7 @@
 
 # dsh-forecast-penalty
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Check a forecast-accuracy assessment register for completeness and assessment-charge arithmetic — you get a list of which row, which column, and what to fix; the verdict stays with the reviewer.**
 
@@ -291,6 +291,14 @@ The tool works in both `native` and `ptc` modes; for batch work (a quarter of pe
 - **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-forecast-penalty@0.1.0 --dsh-version <runtime> --accept-risk`
 - **`check` reports `manifest-peers` as failed.** The static checker compares against a hard-coded peer range that predates the 0.2 line. The runtime enforces peer compatibility at install time, so the declared range is the correct one; this is a known upstream issue in `dsh-plugin-dev`.
 - **Times look shifted.** All arithmetic is wall-clock on the input strings, with no timezone conversion.
+
+## What it does not do
+
+- **It does not issue a compliance, legal, or audit verdict.** The report lists only the discrepancies it can point to line by line inside the material, with their stated basis. It does not decide whether the assessment rules apply or whether accuracy meets the threshold, and it does not decide whether the assessment fee should be charged or waived. The conclusion stays with the reviewer.
+- **It does not use the network, call a model, or upload material.** All checking runs locally against the bundled rule pack, and it reads nothing beyond the input you point it at.
+- **It does not modify the source material.** Input is treated as read-only: no writing back, no renaming, no deletion, and no edit to any column of your original table.
+- **It covers only declared clauses and configured thresholds.** Anything the rule pack does not state is out of scope; a rule whose configuration is missing, whose fields are missing, or that is disabled goes into `skipped` with a stated reason instead of being treated as a pass.
+- **It accepts JSON or YAML ledgers only.** It does not parse Excel workbooks, PDFs, or scanned images, and it does no OCR — convert such material to JSON or YAML first.
 
 ## Compatibility
 
