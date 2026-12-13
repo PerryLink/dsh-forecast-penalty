@@ -1,6 +1,6 @@
 {
   "name": "dsh-forecast-penalty",
-  "version": "0.2.19",
+  "version": "0.2.20",
   "description": "预测准确率考核核对（按准确率、门槛与考核单价核对考核费用的算术自洽，仅提示差异，不作出定性结论）",
   "type": "module",
   "main": "lib/index.mjs",
@@ -28,7 +28,8 @@
     "SECURITY.md",
     "docs/assets/quickstart.png",
     "samples",
-    "TROUBLESHOOTING.md"
+    "TROUBLESHOOTING.md",
+    "docs/assets/dsh-forecast-penalty-tool-card-2026-12-13.png"
   ],
   "scripts": {
     "check": "pnpm run typecheck && pnpm test && pnpm run check:citations && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile",

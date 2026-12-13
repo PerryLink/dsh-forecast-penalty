@@ -12,5 +12,38 @@
     "alt": "Animated dsh-forecast-penalty terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-forecast-penalty-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-forecast-penalty real tool-result card: the forecast_penalty call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the forecast_penalty tool result from a fixture session built with the tool's real output (1 warn, 0 skipped). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T12:02:23.332Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-g/toolview-forecast-20261213/session.v4.jsonl",
+    "session_id": "toolview-forecast-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-g/scripts/capture-real-g.mjs <token-url-file> fixtures-g/plan-forecast.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"forecast_penalty\"]",
+      "card_state_ok": "[data-tool=\"forecast_penalty\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"forecast_penalty\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"forecast_penalty\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"forecast_penalty\" and the absolute sample path",
+      "output section is the tool's real render() text, starting with \"# dsh-forecast-penalty 检查结果\"",
+      "output contains \"统计：错误 0 · 提示 1 · 参考 0\"",
+      "output contains \"## 差异明细\" and \"### warn（1 条）\"",
+      "output contains \"`FP-001` [字段 subject] 材料表头缺少 subject\"",
+      "output contains \"规则集声明的全部检查项均已执行。\"",
+      "zero page errors; viewport 1440x900; PNG 99,347 B <= 400 KB"
+    ],
+    "image_sha256": "e7c9593badeeabcc5b8793f490b8a81f041b468b867a0728fcd258384edc3e61",
+    "image_bytes": 99347
   }
 ]

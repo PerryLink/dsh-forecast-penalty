@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-hero-en-light.webp" width="100%" alt="dsh-forecast-penalty बैनर: बाईं ओर प्लगइन का नाम और मूल्य की दो पंक्तियाँ; दाईं ओर ऊपर मूल्यांकन रजिस्टर की एक वास्तविक पंक्ति (अवधि 2026-03, पूर्वानुमान 966, वास्तविक 1000, सटीकता 88.00, शुल्क 4000, मुद्रा CNY) और हर स्तंभ पर लगा नियम (FP-002, FP-003, FP-004, FP-005, FP-006, FP-007), विषय व बाज़ार हेडर पर FP-001; नीचे FP-003 निष्कर्ष कार्ड — घोषित 88.00 बनाम कॉन्फ़िगर किए गए सूत्र से 96.6, 8.6 प्रतिशत-बिंदु का अंतर, सहनशीलता 1.5 से अधिक — और एक सहनशीलता पैमाना जो दोनों को एक ही अक्ष पर दिखाता है; रिपोर्ट issues[] 1 · skipped[] 0 है और अंतिम निर्णय मनुष्य का">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-tool-card-2026-12-13.png" width="100%" alt="dsh-forecast-penalty का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में forecast_penalty कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट जाँच रिपोर्ट के साथ">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>forecast_penalty</code> टूल-परिणाम का Web UI रेंडर — इनपुट में मूल्यांकन रजिस्टर का पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-forecast-penalty
 
@@ -338,7 +337,7 @@ node samples/quickstart/run.mjs --json
 # => {"tool":"forecast_penalty","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":0}
 ```
 
-नमूना इनपुट `samples/quickstart/input/` में है, अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में, और स्क्रीनशॉट `docs/assets/quickstart.png` में। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से प्रोग्रामेटिक रूप से बनती हैं और दोबारा चलाई जा सकती हैं; पुराना एक-संस्करण प्रवाह आरेख और डेमो छवियाँ बाहरी लिंक के लिए `docs/assets/` में बनी रहती हैं, जबकि README केवल नए लाइट/डार्क युग्म का संदर्भ देते हैं।
+नमूना इनपुट `samples/quickstart/input/` में है, अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में, और स्क्रीनशॉट `docs/assets/quickstart.png` में। संरचना-आरेख और प्रोग्रामेटिक hero बैनर अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से बनते हैं और दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`; **README का hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-forecast-penalty-tool-card-2026-12-13.png`, जिसे DSH v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया (2026-12-13)। पुराने प्रोग्रामेटिक hero बैनर, पुराना एक-संस्करण फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `forecast`, `penalty`
 

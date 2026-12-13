@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-hero-en-light.webp" width="100%" alt="Banner de dsh-forecast-penalty: a la izquierda, el nombre y dos líneas de valor; a la derecha, arriba, una fila real del registro de evaluación (periodo 2026-03, predicción 966, real 1000, precisión 88.00, cargo 4000, moneda CNY) con la regla que se monta en cada columna (FP-002, FP-003, FP-004, FP-005, FP-006, FP-007) y FP-001 en la cabecera de sujeto y mercado; abajo, la tarjeta de hallazgo FP-003 —88.00 declarado frente a 96.6 según la fórmula configurada, 8,6 puntos porcentuales de diferencia, por encima de la tolerancia de 1,5— con una regla de tolerancia que dibuja ambos en un mismo eje; el informe es issues[] 1 · skipped[] 0 y el dictamen queda en manos humanas">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de la herramienta dsh-forecast-penalty: la llamada forecast_penalty expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>forecast_penalty</code> — la ruta del registro de evaluación como entrada y el informe Markdown real de la herramienta como salida. La sesión es un fixture construido a partir de la salida real y cargado por el host, no un mockup.</sub>
 
 # dsh-forecast-penalty
 
@@ -338,7 +337,7 @@ node samples/quickstart/run.mjs --json
 # => {"tool":"forecast_penalty","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":0}
 ```
 
-La entrada de la muestra está en `samples/quickstart/input/`, la salida esperada en `samples/quickstart/expected/result.json` y una captura en `docs/assets/quickstart.png`. Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) y se pueden volver a ejecutar; el diagrama de flujo antiguo de una sola variante y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos, mientras que los README solo referencian el nuevo par claro/oscuro.
+La entrada de la muestra está en `samples/quickstart/input/`, la salida esperada en `samples/quickstart/expected/result.json` y una captura en `docs/assets/quickstart.png`. El diagrama de estructura y los banners hero programáticos se siguen generando con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow; se pueden volver a ejecutar: `python scripts/gen-readme-assets.py`); el **hero del README es ahora una captura real**, `docs/assets/dsh-forecast-penalty-tool-card-2026-12-13.png`, tomada con Playwright después de que la interfaz web de DSH v0.3.0-rc.1 renderizara una sesión fixture con la salida real de la herramienta creada por la tubería de `00-live/fleet-2026-12-13/assets/toolview-capture/` en un `DSH_HOME` aislado (2026-12-13). Los banners hero generados antiguos, el diagrama de flujo de una sola variante y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `forecast`, `penalty`
 

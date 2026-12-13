@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-hero-zh-light.webp" width="100%" alt="dsh-forecast-penalty 横幅：左侧是插件名与两行价值说明；右侧上方是一行真实的考核台账（考核期 2026-03、预测值 966、实际值 1000、准确率 88.00、考核费用 4000、币制 CNY），每栏下方挂载核对它的规则（FP-002、FP-003、FP-004、FP-005、FP-006、FP-007），表头的考核对象与市场类型由 FP-001 核对；下方是 FP-003 判定卡：填报 88.00，按定义式算出的 96.6 相差 8.6 个百分点、超出容差 1.5，右侧容差刻度尺把两者画在同一根轴上；报告为 issues[] 1 · skipped[] 0，结论留给审核人">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-tool-card-2026-12-13.png" width="100%" alt="dsh-forecast-penalty 真实工具结果卡片：DeepSeek Harness Web UI 中 forecast_penalty 工具调用展开后的输入参数与输出核对报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>forecast_penalty</code> 工具结果的真实渲染——输入为考核台账文件路径，输出为工具真实返回的 Markdown 核对报告。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-forecast-penalty
 
-当前版本 `0.2.19`。
+当前版本 `0.2.20`。
 
 **核对预测准确率考核台账的齐备与考核费用算术——拿到一份「哪一行、哪一栏、差什么」的清单，定性结论留给审核人。**
 
@@ -340,7 +339,7 @@ node samples/quickstart/run.mjs --json
 # => {"tool":"forecast_penalty","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":0}
 ```
 
-样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行；旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新生成的深浅双版。
+样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Python + Pillow；可重复执行：`python scripts/gen-readme-assets.py`）；**README 的 hero 已换成真实截图** `docs/assets/dsh-forecast-penalty-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。程序生成的旧 hero 横幅、旧流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `forecast`, `penalty`
 
