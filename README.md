@@ -7,7 +7,7 @@
 
 # dsh-forecast-penalty
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **核对预测准确率考核台账的齐备与考核费用算术——拿到一份「哪一行、哪一栏、差什么」的清单，定性结论留给审核人。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-forecast-penalty
 
 ## 它是什么
 
-![dsh-forecast-penalty 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-demo.gif)
+![dsh-forecast-penalty 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-forecast-penalty` 读取一份预测准确率考核台账——表头加每个考核期一行——核对这份台账自身的齐备与算术：考核期、考核对象与市场类型是否写明，预测值、实际值与准确率是否可解析为数值，台账所填准确率是否与贵机构配置的定义式相符、考核费用是否与配置的算式相符，币制是否写成三位字母代码，考核期是否重复，备注栏是否残留未替换的占位符。凡是无法执行的检查，都会在 `skipped` 中逐条说明原因。
 

@@ -7,7 +7,7 @@
 
 # dsh-forecast-penalty
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Check a forecast-accuracy assessment register for completeness and assessment-charge arithmetic â€” you get a list of which row, which column, and what to fix; the verdict stays with the reviewer.**
 
@@ -126,9 +126,9 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market â†
 
 ### Examples
 
-![dsh-forecast-penalty: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-demo.gif)
+![dsh-forecast-penalty: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-forecast-penalty/main/docs/assets/dsh-forecast-penalty-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 
