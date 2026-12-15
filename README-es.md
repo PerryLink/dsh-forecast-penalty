@@ -161,11 +161,13 @@ Salida:
 | Usted pregunta | Qué responde |
 |---|---|
 | El registro no dice qué central ni qué mercado cubre, y una fila trae `--` como valor de predicción. | `FP-001` exige que el sujeto evaluado y el tipo de mercado estén identificados, y `FP-002` que el valor de predicción se pueda analizar como número, de modo que un `--` se informa. `FP-001` comprueba que ambos estén rellenados, no que el nombre de la central sea el correcto, y `FP-002` no decide si la predicción fue acertada. |
-| La precisión que registro no coincide con la fórmula de definición de mi mercado, y el cargo tampoco con base por tarifa unitaria. | `FP-003` compara la cifra registrada con la fórmula de definición configurada en el paquete de reglas —la expresión de fábrica es una convención común y un ejemplo, no la regla de su mercado: sustituya `expression` o desactive la regla— con una tolerancia de 1,5 puntos. `FP-004` compara el cargo con `penaltyBase × penaltyRate` con una tolerancia de 0,01; la base la introduce usted. Ninguna de las dos decide si el método de evaluación es aplicable ni si el cargo debe cobrarse. |
+| La precisión que registro no coincide con la fórmula de definición de mi mercado, y el cargo tampoco con base por tarifa unitaria. | `FP-003` compara la cifra registrada con la fórmula de definición configurada en el paquete de reglas —la expresión de fábrica es un ejemplo de marcador de posición del mecanismo `formula` (no una fórmula de precisión), no la regla de su mercado: sustituya `expression` o desactive la regla— con una tolerancia de 1,5 puntos. `FP-004` compara el cargo con `penaltyBase × penaltyRate` con una tolerancia de 0,01; la base la introduce usted. Ninguna de las dos decide si el método de evaluación es aplicable ni si el cargo debe cobrarse. |
 | La columna de moneda está vacía en unas filas y en otras pone la unidad local. | `FP-005` exige un código de tres letras mayúsculas como CNY o USD, así que tanto la celda vacía como la palabra de unidad local se informan; el límite de la regla es que juzga solo el formato y no decide qué código debe usar su institución para el renminbi. Tampoco decide si la moneda elegida es la correcta. |
 | El mismo periodo de evaluación aparece en más de una fila. | `FP-006` informa de un periodo repetido, porque el duplicado hace que el cargo se acumule dos veces y deja sin saber si el periodo se registró dos veces o se evaluó dos veces; la comparación ignora los espacios. Un mismo periodo evaluado por franjas horarias y bloques produce legítimamente varias filas: distíngalas en la columna de observaciones o con otro identificador de periodo, o desactive la regla. No decide cuál de las filas es la duplicada. |
 | La columna de observaciones todavía contiene marcadores de plantilla como corchetes vacíos, `XXX` o `TBD`. | `FP-007` informa de la fila cuando la columna de observaciones contiene uno de los marcadores configurados en el paquete de reglas, porque un registro copiado de una plantilla invita a suponer que la evaluación se realizó de verdad. La lista `terms` es suya para ajustarla, y la regla no decide si el texto de la observación es cierto. |
 | Falta una columna entera en mi material, ¿la regla pasa en silencio? | No. Las reglas por columna (`FP-002`, `FP-005`, `FP-006`, `FP-007`) se informan a sí mismas en `skipped` con el motivo de que el material no trae esa columna, y el informe distingue ese caso del de una regla que sí se ejecutó y no halló ninguna fila con diferencias. Una comprobación que nunca se ejecutó no se presenta como superada. |
+
+- **Los informes incluyen avisos de lectura** — la salida de la herramienta también trae un campo `warnings` (en la vista y en `reportJson`) con avisos no fatales al leer el material (columnas desconocidas, fechas y horas ilegibles, campos ausentes, etc.); es un arreglo vacío si no hay ninguno.
 
 ## Normas que sigue
 
@@ -187,7 +189,7 @@ Salida:
 >
 > **Se incluyen dos fórmulas como ejemplos, y ambas están marcadas como tales:**
 >
-> - `FP-003` **precisión** usa por defecto `forecast ÷ actual × 100` con una tolerancia de 1,5 puntos. Esa es **una convención común, no la regla de ningún mercado**. Antes de usarla, sustituya `expression` por la fórmula de las reglas de su mercado — o desactive la regla. La nota lo explica.
+> - `FP-003` **precisión** usa por defecto `forecast ÷ actual × 100` con una tolerancia de 1,5 puntos. Esa es **un ejemplo de marcador de posición del mecanismo `formula` (no una fórmula de precisión), no la regla de ningún mercado**. Antes de usarla, sustituya `expression` por la fórmula de las reglas de su mercado — o desactive la regla. La nota lo explica.
 > - `FP-004` **cargo** comprueba `charge = penaltyBase × penaltyRate`. La base **la introduce usted** tras calcularla con las reglas de su mercado, porque el umbral, los tramos y la base de volumen son competencia del mercado y este plugin no los deriva. No hay ninguna tarifa unitaria incorporada.
 >
 > Un detalle que conviene saber: la regla de precisión se distribuye con gravedad `info` precisamente porque su fórmula es una decisión de despliegue y no un requisito verificado.
@@ -268,7 +270,7 @@ No. Toda comprobación que no pudo ejecutarse se enumera en `skipped` con su mot
 <details>
 <summary>¿Las dos fórmulas incluidas sirven como regla de nuestro mercado?</summary>
 
-No tal cual. La fórmula de precisión `FP-003` y la fórmula de cargo `FP-004` son **ejemplos**: la primera es una convención común, y en la segunda usted introduce la base de evaluación tras calcularla con las reglas de su mercado, sin ninguna tarifa unitaria incorporada. Sustituya `expression` por la convención de su institución antes de usarlas, o desactive la regla; `FP-003` se distribuye con `info` precisamente porque su fórmula es una decisión de despliegue.
+No tal cual. La fórmula de precisión `FP-003` y la fórmula de cargo `FP-004` son **ejemplos**: la primera es un ejemplo de marcador de posición (no una fórmula de precisión), y en la segunda usted introduce la base de evaluación tras calcularla con las reglas de su mercado, sin ninguna tarifa unitaria incorporada. Sustituya `expression` por la convención de su institución antes de usarlas, o desactive la regla; `FP-003` se distribuye con `info` precisamente porque su fórmula es una decisión de despliegue.
 
 </details>
 
@@ -303,7 +305,7 @@ La herramienta funciona en modo `native` y `ptc`; para trabajo por lotes (un tri
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.3.0` y el host lo aplica desde 0.2.1 |
+| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y el host lo aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un trimestre completo use `ptc` |

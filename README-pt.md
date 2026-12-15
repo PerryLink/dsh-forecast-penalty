@@ -161,11 +161,13 @@ Saída:
 | Você pergunta | O que ele responde |
 |---|---|
 | O registro não diz qual usina nem qual mercado cobre, e uma linha traz `--` como valor de previsão. | `FP-001` exige que o sujeito avaliado e o tipo de mercado estejam identificados, e `FP-002` que o valor de previsão possa ser lido como número, de modo que um `--` é informado. `FP-001` verifica se os dois estão preenchidos, não se o nome da usina é o correto, e `FP-002` não decide se a previsão estava certa. |
-| A precisão que registro não bate com a fórmula de definição do meu mercado, e o encargo também não com base vezes tarifa unitária. | `FP-003` compara o valor registrado com a fórmula de definição configurada no pacote de regras — a expressão de fábrica é uma convenção comum e um exemplo, não a regra do seu mercado: substitua `expression` ou desative a regra — com tolerância de 1,5 ponto. `FP-004` compara o encargo com `penaltyBase × penaltyRate` com tolerância de 0,01; a base é informada por você. Nenhuma das duas decide se o método de avaliação se aplica nem se o encargo deve ser cobrado. |
+| A precisão que registro não bate com a fórmula de definição do meu mercado, e o encargo também não com base vezes tarifa unitária. | `FP-003` compara o valor registrado com a fórmula de definição configurada no pacote de regras — a expressão de fábrica é um exemplo de marcador de posição do mecanismo `formula` (não uma fórmula de precisão), não a regra do seu mercado: substitua `expression` ou desative a regra — com tolerância de 1,5 ponto. `FP-004` compara o encargo com `penaltyBase × penaltyRate` com tolerância de 0,01; a base é informada por você. Nenhuma das duas decide se o método de avaliação se aplica nem se o encargo deve ser cobrado. |
 | A coluna de moeda está vazia em algumas linhas e em outras traz a unidade local. | `FP-005` exige um código de três letras maiúsculas como CNY ou USD, então tanto a célula vazia quanto a palavra da unidade local são informadas; o limite da regra é que ela julga apenas o formato e não decide qual código a sua instituição deve usar para o renminbi. Também não decide se a moeda escolhida é a correta. |
 | O mesmo período de avaliação aparece em mais de uma linha. | `FP-006` informa um período repetido, porque a duplicata faz o encargo acumular duas vezes e deixa sem saber se o período foi registrado duas vezes ou avaliado duas vezes; a comparação ignora espaços. Um mesmo período avaliado por faixa horária e bloco gera legitimamente várias linhas — distinga-as na coluna de observações ou com outro identificador de período, ou desative a regra. Não decide qual das linhas é a duplicada. |
 | A coluna de observações ainda traz marcadores de modelo como colchetes vazios, `XXX` ou `TBD`. | `FP-007` informa a linha quando a coluna de observações contém um dos marcadores configurados no pacote de regras, porque um registro copiado de um modelo convida a supor que a avaliação foi realmente feita. A lista `terms` é sua para ajustar, e a regra não decide se o texto da observação é verdadeiro. |
 | Falta uma coluna inteira no meu material — a regra passa em silêncio? | Não. As regras por coluna (`FP-002`, `FP-005`, `FP-006`, `FP-007`) informam-se em `skipped` com o motivo de que o material não traz essa coluna, e o relatório distingue esse caso do de uma regra que rodou e não achou nenhuma linha divergente. Uma verificação que nunca rodou nunca é apresentada como aprovada. |
+
+- **Os relatórios trazem avisos de leitura** — a saída da ferramenta inclui também um campo `warnings` (na vista e em `reportJson`) com avisos não fatais ao ler o material (colunas desconhecidas, datas/horas ilegíveis, campos em falta, etc.); é um vetor vazio quando não há avisos.
 
 ## Normas que segue
 
@@ -187,7 +189,7 @@ Saída:
 >
 > **Duas fórmulas vêm como exemplos, e ambas estão marcadas como tal:**
 >
-> - `FP-003` **precisão** usa por padrão `forecast ÷ actual × 100` com tolerância de 1,5 ponto. Essa é **uma convenção comum, não a regra de nenhum mercado**. Antes de usar, substitua `expression` pela fórmula das regras do seu mercado — ou desative a regra. A nota explica isso.
+> - `FP-003` **precisão** usa por padrão `forecast ÷ actual × 100` com tolerância de 1,5 ponto. Essa é **um exemplo de marcador de posição do mecanismo `formula` (não uma fórmula de precisão), não a regra de nenhum mercado**. Antes de usar, substitua `expression` pela fórmula das regras do seu mercado — ou desative a regra. A nota explica isso.
 > - `FP-004` **encargo** verifica `charge = penaltyBase × penaltyRate`. A base **é informada por você** depois de calculá-la pelas regras do seu mercado, porque o limite, as faixas e a base de volume são assunto do mercado e este plugin não os deriva. Não há nenhuma tarifa unitária embutida.
 >
 > Um detalhe que vale saber: a regra de precisão é distribuída com gravidade `info` justamente porque sua fórmula é uma decisão de implantação e não um requisito verificado.
@@ -268,7 +270,7 @@ Não. Toda verificação que não pôde ser executada é listada em `skipped` co
 <details>
 <summary>As duas fórmulas incluídas servem como regra do nosso mercado?</summary>
 
-Não como estão. A fórmula de precisão `FP-003` e a fórmula de encargo `FP-004` são **exemplos**: a primeira é uma convenção comum, e na segunda você informa a base de avaliação depois de calculá-la pelas regras do seu mercado, sem nenhuma tarifa unitária embutida. Substitua `expression` pela convenção da sua instituição antes de usar, ou desative a regra; `FP-003` vem com `info` justamente porque sua fórmula é uma decisão de implantação.
+Não como estão. A fórmula de precisão `FP-003` e a fórmula de encargo `FP-004` são **exemplos**: a primeira é um exemplo de marcador de posição (não uma fórmula de precisão), e na segunda você informa a base de avaliação depois de calculá-la pelas regras do seu mercado, sem nenhuma tarifa unitária embutida. Substitua `expression` pela convenção da sua instituição antes de usar, ou desative a regra; `FP-003` vem com `info` justamente porque sua fórmula é uma decisão de implantação.
 
 </details>
 
@@ -303,7 +305,7 @@ A ferramenta funciona nos modos `native` e `ptc`; para trabalho em lote (um trim
 
 | Superfície | Estado |
 |---|---|
-| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.3.0` e o host o aplica desde 0.2.1 |
+| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` e o host o aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamada ao modelo) |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para um trimestre inteiro use `ptc` |

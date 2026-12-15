@@ -161,11 +161,13 @@ Output:
 | You ask | What it answers |
 |---|---|
 | The register never says which station or which market it covers, and one forecast figure reads `--`. | `FP-001` requires the subject and the market to be identified, and `FP-002` requires the forecast figure to parse as a number; a `--` is reported. `FP-001` checks that the two are filled in, not that the station name is the right one, and `FP-002` does not decide whether the forecast was accurate. |
-| The accuracy I store differs from my own market's definition formula, and the charge differs from base times unit rate. | `FP-003` compares the stored figure with the definition formula configured in the rule pack — the shipped expression is one common convention and an example, not your market's rule, so replace `expression` or disable the rule — with a 1.5-point tolerance. `FP-004` compares the charge with `penaltyBase × penaltyRate` at a 0.01 tolerance; the base is entered by you. Neither decides whether the assessment method applies or whether a charge should be levied. |
+| The accuracy I store differs from my own market's definition formula, and the charge differs from base times unit rate. | `FP-003` compares the stored figure with the definition formula configured in the rule pack — the shipped expression is a placeholder example for the `formula` mechanism (not an accuracy formula), not your market's rule, so replace `expression` or disable the rule — with a 1.5-point tolerance. `FP-004` compares the charge with `penaltyBase × penaltyRate` at a 0.01 tolerance; the base is entered by you. Neither decides whether the assessment method applies or whether a charge should be levied. |
 | The currency column is blank on some rows and says the local unit on others. | `FP-005` requires a three-letter uppercase code such as CNY or USD, so a blank and a local-unit word are both reported; the rule's limit is that it judges the format only and does not decide which code your institution should use for the renminbi. It also does not decide whether the currency chosen is the right one. |
 | The same assessment period appears on more than one row. | `FP-006` reports a period that repeats, because a duplicate makes the charge accumulate twice and leaves it unclear whether the period was registered twice or assessed twice; the comparison ignores whitespace. One period assessed by time block and band legitimately produces several rows — distinguish those in the remark column or by a different period identifier, or disable the rule. It does not decide which row is the duplicate. |
 | The remark column still holds template placeholders such as empty brackets, `XXX` or `TBD`. | `FP-007` reports the row when the remark column contains one of the placeholders configured in the rule pack, because a register copied from a template invites the reader to assume the assessment was actually carried out. The `terms` list is yours to adjust, and the rule does not decide whether the remark text is true. |
 | A whole column is missing from my material — does the rule quietly pass? | No. The column-level rules (`FP-002`, `FP-005`, `FP-006`, `FP-007`) report themselves under `skipped` with the reason that the material carries no such column, and the report distinguishes that from a rule that ran and found no differing row. A check that never ran is never presented as a pass. |
+
+- **Reports include parser warnings** — the tool output also carries a `warnings` field (in both the ReportView and `reportJson`) collecting non-fatal notes from reading the material (unknown columns, unparseable timestamps, missing fields, and so on); it is an empty array when there are none.
 
 ## Standards it follows
 
@@ -187,7 +189,7 @@ Output:
 >
 > **Two formulas ship as examples, and both are marked as such:**
 >
-> - `FP-003` **accuracy** defaults to `forecast ÷ actual × 100` with a 1.5-point tolerance. That is **one common convention, not any market's rule**. Before use, replace `expression` with the formula from your market's rules — or disable the rule. The note spells this out.
+> - `FP-003` **accuracy** defaults to `forecast ÷ actual × 100` with a 1.5-point tolerance. That is **a placeholder example for the `formula` mechanism (not an accuracy formula), not any market's rule**. Before use, replace `expression` with the formula from your market's rules — or disable the rule. The note spells this out.
 > - `FP-004` **charge** checks `charge = penaltyBase × penaltyRate`. The base is **entered by you** after working it out under your market's rules, because the threshold, the bands and the volume basis are the market's business and this plugin will not derive them. No unit rate is built in anywhere.
 >
 > A consequence worth knowing: the accuracy rule ships at `info` severity precisely because its formula is a deployment choice rather than a verified requirement.
@@ -268,7 +270,7 @@ No. Every check that could not run is listed in `skipped` with its reason (a mat
 <details>
 <summary>Can the two bundled formulas be used as our market's rule?</summary>
 
-Not as-is. The `FP-003` accuracy formula and the `FP-004` charge formula are both **examples**: the first is a common convention, and the second has you enter the assessment base after working it out under your market's rules, with no unit rate built in. Replace `expression` with your institution's convention before use, or disable the rule; `FP-003` ships at `info` precisely because its formula is a deployment choice.
+Not as-is. The `FP-003` accuracy formula and the `FP-004` charge formula are both **examples**: the first is a placeholder example (not an accuracy formula), and the second has you enter the assessment base after working it out under your market's rules, with no unit rate built in. Replace `expression` with your institution's convention before use, or disable the rule; `FP-003` ships at `info` precisely because its formula is a deployment choice.
 
 </details>
 
@@ -303,7 +305,7 @@ The tool works in both `native` and `ptc` modes; for batch work (a quarter of pe
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a whole quarter use `ptc` |
