@@ -6,7 +6,7 @@
 
 # dsh-forecast-penalty
 
-Versão atual `0.2.22`.
+Versão atual `0.2.23`.
 
 **Verifique a completude de um registro de avaliação da precisão da previsão e a aritmética do encargo de avaliação — você recebe uma lista de qual linha, qual coluna e o que corrigir; a conclusão fica com o revisor.**
 

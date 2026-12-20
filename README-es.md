@@ -6,7 +6,7 @@
 
 # dsh-forecast-penalty
 
-Versión actual `0.2.22`.
+Versión actual `0.2.23`.
 
 **Compruebe la completitud de un registro de evaluación de la precisión de la predicción y la aritmética del cargo de evaluación — obtiene una lista de qué fila, qué columna y qué corregir; el dictamen queda en manos del revisor.**
 
