@@ -1,6 +1,6 @@
 {
   "name": "dsh-forecast-penalty",
-  "version": "0.2.24",
+  "version": "0.2.25",
   "description": "预测准确率考核台账核对插件：按预测值、实际值、准确率定义式、考核基数与单价核对费用算术自洽并定位差异。",
   "type": "module",
   "main": "lib/index.mjs",
