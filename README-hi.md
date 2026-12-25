@@ -5,7 +5,7 @@
 [中文](README.md) | [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · ऑफ़लाइन स्थानीय केवल-पढ़ने वाला प्लगइन
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · ऑफ़लाइन स्थानीय केवल-पढ़ने वाला प्लगइन
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -102,7 +102,7 @@ Run forecast_penalty on samples/quickstart/input/FP-001-unsafe.json.
 
 ## संगतता
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25` (शुद्ध ESM)
 - **संदर्भ आधार**: `FP-005` के लिए GB/T 12406—2022; शेष के लिए क्षेत्रीय निपटान सिद्धांत
 

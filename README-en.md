@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline local read-only plugin
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Offline local read-only plugin
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -102,7 +102,7 @@ See [docs/configuration.md](docs/configuration.md) for rule-level parameters (`e
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25` (pure ESM)
 - **Reference Basis**: GB/T 12406—2022 (*Codes for the Representation of Currencies*) for `FP-005`; regional market settlement principles for remaining rules
 
