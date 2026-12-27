@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -60,6 +60,11 @@ node samples/quickstart/run.mjs
 请用 forecast_penalty 核对 samples/quickstart/input/FP-001-unsafe.json 这份预测准确率考核台账。
 ```
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **7 条可配置考核台账规则（`FP-001`–`FP-007`）**：覆盖表头考核对象/市场类型声明、预测值数值解析、准确率定义式复算（`FP-003`）、考核费用复算（`FP-004`）、3 位大写币制代码、考核期唯一性与备注栏占位符排查。
@@ -109,7 +114,7 @@ node samples/quickstart/run.mjs
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`（纯 ESM 模块）
 - **参考标准**：GB/T 12406—2022《表示货币的代码》（`FP-005`）；其余规则依据电力市场考核办法与并网调度协议原则
 
